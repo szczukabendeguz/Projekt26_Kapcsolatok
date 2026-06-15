@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kapcsolatok Gráfja – Színdarab</title>
+  <meta name="description" content="Interaktív karakterkapcsolat-gráf egy színdarabhoz. Fedezd fel a szereplők közti viszonyokat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-title">
+          <span class="header-tag">Színdarab</span>
+          <h1>Karakterkapcsolatok</h1>
+          <p class="header-sub">Kattints egy karakterre a részletekért · Húzd a kapcsolatokat az arányok megtekintéséhez</p>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot positive"></span>Barátság / Szövetség</div>
+          <div class="legend-item"><span class="legend-dot tension"></span>Feszültség / Konfliktus</div>
+          <div class="legend-item"><span class="legend-dot romantic"></span>Romantikus / Flört</div>
+          <div class="legend-item"><span class="legend-dot power"></span>Hatalmi dinamika</div>
+          <div class="legend-item"><span class="legend-dot secret"></span>Titkos kapcsolat</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Canvas -->
+    <main class="canvas-wrapper">
+      <svg id="graph-svg" class="graph-svg">
+        <defs>
+          <marker id="arrow-positive" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#4ade80" />
+          </marker>
+          <marker id="arrow-tension" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#f87171" />
+          </marker>
+          <marker id="arrow-romantic" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#f472b6" />
+          </marker>
+          <marker id="arrow-power" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#facc15" />
+          </marker>
+          <marker id="arrow-secret" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
+          </marker>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-strong">
+            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <g id="edges-layer"></g>
+        <g id="nodes-layer"></g>
+        <g id="labels-layer"></g>
+      </svg>
+
+      <!-- Edge tooltip -->
+      <div id="edge-tooltip" class="edge-tooltip hidden"></div>
+    </main>
+
+    <!-- Character detail panel -->
+    <aside id="char-panel" class="char-panel hidden">
+      <button id="panel-close" class="panel-close" aria-label="Bezárás">✕</button>
+      <div class="panel-content">
+        <div class="panel-header">
+          <div id="panel-avatar" class="panel-avatar"></div>
+          <div>
+            <h2 id="panel-name"></h2>
+            <p id="panel-altname" class="panel-altname"></p>
+          </div>
+        </div>
+        <div class="panel-tags" id="panel-tags"></div>
+        <div class="panel-section">
+          <h3>Jellemzők</h3>
+          <ul id="panel-traits"></ul>
+        </div>
+        <div class="panel-section secret-section">
+          <h3>🔒 Titok</h3>
+          <div id="panel-secret" class="secret-box"></div>
+        </div>
+        <div class="panel-section">
+          <h3>Kapcsolatai</h3>
+          <div id="panel-relations"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button id="btn-reset" class="ctrl-btn" title="Elrendezés visszaállítása">↺ Reset</button>
+      <button id="btn-zoom-in" class="ctrl-btn" title="Nagyítás">+</button>
+      <button id="btn-zoom-out" class="ctrl-btn" title="Kicsinyítés">−</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -240,6 +240,14 @@ const EDGES = [
     fromDesc: 'Gergő karaktere felbosszantja Katát; Gergő utánozza Katát, Kata nehezen tűri',
     toDesc: 'Gergő utánozza Katát, de nem érti a passzív agresszióját. Szereti amikor Kata generálja a konfliktust – jól szórakozik rajta, épp ezért bírja',
   },
+  {
+    id: 'e-bence-kata',
+    source: 'bence', target: 'kata',
+    type: 'romantic',
+    label: '"Sára" flört / Vezetőnek látja',
+    fromDesc: 'Bence – "Sára" flörtöli Katát és őt látja vezetőnek',
+    toDesc: 'Kata – nem viszonozza, de Bence flörtöl vele és őt látja vezetőnek',
+  },
 
   // DORI
   {
@@ -800,7 +808,6 @@ class Graph {
     this.dragging = null;
   }
 
-  /* ---- Highlight ---- */
   _highlight(charId) {
     const connected = new Set([charId]);
     const edgeIds   = new Set();
@@ -812,14 +819,24 @@ class Graph {
       }
     });
 
+    const oneWayIds = ['e-panna-bence', 'e-balazs-bence', 'e-fruzsi-bence', 'e-kata-balazs', 'e-bence-kata'];
+
     document.querySelectorAll('.node').forEach(g => {
       g.classList.toggle('dimmed', !connected.has(g.dataset.charId));
       g.classList.toggle('active', g.dataset.charId === charId);
     });
     document.querySelectorAll('.edge').forEach(p => {
       const eid = p.dataset.edgeId;
-      p.classList.toggle('dimmed',      !edgeIds.has(eid));
-      p.classList.toggle('highlighted',  edgeIds.has(eid));
+      const e = EDGES.find(x => x.id === eid);
+      const isHighlighted = edgeIds.has(eid);
+      p.classList.toggle('dimmed',      !isHighlighted);
+      p.classList.toggle('highlighted',  isHighlighted);
+
+      if (isHighlighted && e.target === charId && !oneWayIds.includes(eid)) {
+        p.setAttribute('marker-start', `url(#arrow-${e.type})`);
+      } else {
+        p.removeAttribute('marker-start');
+      }
     });
     document.querySelectorAll('.edge-label').forEach(t => {
       const eid = t.id.replace('lbl-', '');
@@ -833,6 +850,7 @@ class Graph {
     });
     document.querySelectorAll('.edge').forEach(p => {
       p.classList.remove('dimmed', 'highlighted');
+      p.removeAttribute('marker-start');
     });
     document.querySelectorAll('.edge-label').forEach(t => {
       t.classList.remove('highlighted');

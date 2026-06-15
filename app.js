@@ -164,14 +164,19 @@ const CHARACTERS = [
     color: '#fb923c',
     tags: [
       { label: 'Béna', cls: 'tag-funny' },
-      { label: 'Infantilis', cls: 'tag-naive' },
+      { label: 'Szerethető', cls: 'tag-naive' },
       { label: 'Neurodivergens', cls: 'tag-dark' },
+      { label: 'Lustálkodó', cls: 'tag-dark' },
     ],
     traits: [
-      'Ízléstelenül vicces, naív, szerencsétlen figura',
-      'Meg akar felelni a csapatnak – utánozza a többieket',
+      'Ízléstelenül vicces, naív, szerencsétlen figura – szerethető',
+      'Béna: konfliktust generál ezzel, de nem tulajdonít neki nagy jelentőséget',
+      'Lustálkodó – nem veszi ki a részét a munkából',
+      'Meg akar felelni a csapatnak – utánozza a többieket (Katát is)',
       'Azt mondja és úgy cselekszik, amit gondol – nála "nem működik a szemüveg"',
-      'Katát is utánozza (Kata nehezen tűri)',
+      'Nem érti Kata passzív agresszivitását',
+      'Szereti amikor Kata generálja a konfliktust – jól szórakozik rajta, ezért bírja',
+      'Szereti a shock-faktort amit Dórinál ér el az ízléstelen viccekkel',
       'Viccesen szerencsétlen – körülmények és saját maga együtt teszik',
       'Egy jelenetben: sok a feszültség → kisiet, majd visszajön felfújható DINÓ JELMEZBEN hogy oldja a hangulatot',
     ],
@@ -231,9 +236,9 @@ const EDGES = [
     id: 'e-kata-gergo',
     source: 'kata', target: 'gergo',
     type: 'tension',
-    label: 'Irritáció / utánzás',
+    label: 'Irritáció / utánzás + szórakozás',
     fromDesc: 'Gergő karaktere felbosszantja Katát; Gergő utánozza Katát, Kata nehezen tűri',
-    toDesc: 'Gergő utánozza Katát',
+    toDesc: 'Gergő utánozza Katát, de nem érti a passzív agresszióját. Szereti amikor Kata generálja a konfliktust – jól szórakozik rajta, épp ezért bírja',
   },
 
   // DORI
@@ -281,9 +286,9 @@ const EDGES = [
     id: 'e-dori-gergo',
     source: 'dori', target: 'gergo',
     type: 'positive',
-    label: 'Jószándékúnak tartja',
+    label: 'Jószándékú / shock-faktor',
     fromDesc: 'Dóri jószándékú embernek tartja Gergőt',
-    toDesc: 'Gergő – Dóri jó szándékot lát benne',
+    toDesc: 'Gergő szereti a shock-faktort amit Dórinál elér az ízléstelen viccekkel – Dóri reakciója szórakoztatja',
   },
 
   // BALAZS
@@ -323,9 +328,9 @@ const EDGES = [
     id: 'e-balazs-gergo',
     source: 'balazs', target: 'gergo',
     type: 'power',
-    label: 'Lábtörlő',
-    fromDesc: 'Balázs Gergőt lábtörlőként használja',
-    toDesc: 'Gergő – Balázs lábtörlője',
+    label: 'Gergő piszkálja a múltat / Balázs lenyomja',
+    fromDesc: 'Balázs Gergőt lábtörlőként használja; ha Gergő piszkálja a gimis múltját, Balázs erőből lenyomja',
+    toDesc: 'Gergő baszogatja Balázst a gimis múltja miatt – Balázs ezt mindig erőből lenyomja',
   },
 
   // ZELMA
@@ -357,9 +362,9 @@ const EDGES = [
     id: 'e-zelma-gergo',
     source: 'zelma', target: 'gergo',
     type: 'tension',
-    label: 'Felszínes jó viszony / titokban lenézés',
+    label: 'Legjobb barát (egyoldalú) / titokban lenézés',
     fromDesc: 'Zelma fenntart jó viszonyt Gergővel – nevet a viccein, de titokban lenézi',
-    toDesc: 'Gergő – Zelma felszínesen jó hozzá',
+    toDesc: 'Gergő legjobb barátjának tartja Zelmát, mert Zelma röhög a poénjain. Azt hiszi, van nála esélye',
   },
 
   // FRUZSI
@@ -382,10 +387,10 @@ const EDGES = [
   {
     id: 'e-fruzsi-gergo',
     source: 'fruzsi', target: 'gergo',
-    type: 'positive',
-    label: 'Értékeli a furaságát',
+    type: 'tension',
+    label: 'Fruzsi értékeli / Gergő nem érti',
     fromDesc: 'Fruzsi értékeli Gergő furaságát – néha vibeolnak',
-    toDesc: 'Gergő – Fruzsival néha vibeol',
+    toDesc: 'Gergő nem érti Fruzsi furcsaságát, a cinizmusát mindig szó szerint veszi. Nagyon furcsának tartja, tartózkodik tőle',
   },
 
   // PANNA
@@ -401,9 +406,17 @@ const EDGES = [
     id: 'e-panna-gergo',
     source: 'panna', target: 'gergo',
     type: 'power',
-    label: 'Panna könnyen irányítja',
+    label: 'Panna irányítja / Gergő felnéz rá',
     fromDesc: 'Panna könnyen irányítja Gergőt',
-    toDesc: 'Gergő – Panna könnyen irányítja',
+    toDesc: 'Gergő felnéz Pannára, mert nagyon tisztán látónak tartja',
+  },
+  {
+    id: 'e-gergo-bence',
+    source: 'gergo', target: 'bence',
+    type: 'tension',
+    label: 'Féltékenység – Zelma miatt',
+    fromDesc: 'Gergő nem szereti Bencét, mert Zelmával van – féltékeny rá',
+    toDesc: 'Bence – Gergő féltékeny rá Zelma miatt',
   },
 ];
 
